@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿#pragma warning disable  format
+using System.Text;
 
 //
 // Base16k.cpp : Variant of base64 used to efficiently encode  binary into Unicode UTF16 strings. Based on work by
@@ -18,6 +19,9 @@
 
 namespace Base16k;
 
+/// <summary>
+/// 
+/// </summary>
 public static partial class Convert
 {
 	/// <summary>
@@ -148,7 +152,7 @@ public static partial class Convert
 			throw new FormatException("Unable to parse the length string.");
 		}
 
-		List<byte> buf = new(length);
+		List<byte> buf = [with(length)];
 
 		int pos = 0;  // position in s
 		while (pos < s.Length && s[pos] >= '0' && s[pos] <= '9') { ++pos; } // skip the length
@@ -221,7 +225,7 @@ public static partial class Convert
 	/// Converts the specified string, which encodes binary data as base-16k digits, to
 	/// an equivalent 8-bit unsigned integer array.
 	/// </summary>
-	/// <param name="input">The string to convert.</param>
+	/// <param name="s">The string to convert.</param>
 	/// <returns>An array of 8-bit unsigned integers that is equivalent to s.</returns>
 	public static byte[] FromBase16KString(string s)
 	{
